@@ -9,7 +9,7 @@ class Url extends Item
     public string $id;
     public int $response = 0;
     public int $timestamp = 0;
-    public int $expire = 0;
+    public int $expire = -1; // `-1` means "never"
     public string $message = '';
     public bool $accepted;
 
@@ -25,7 +25,9 @@ class Url extends Item
     {
         $this->id = $url;
         $this->hydrate($data);
-        $this->accepted = Serviceurlchecker::responseisaccepted($this->response);
+        if (!isset($this->accepted)) {
+            $this->accepted = Serviceurlchecker::responseisaccepted($this->response);
+        }
     }
 
     public function timestampdate(): DateTimeImmutable
@@ -33,9 +35,9 @@ class Url extends Item
         return DateTimeImmutable::createFromFormat('U', strval($this->timestamp));
     }
 
-    public function expiredate(): DateTimeImmutable
+    public function expiredate(): ?DateTimeImmutable
     {
-        return DateTimeImmutable::createFromFormat('U', strval($this->expire));
+        return $this->expire === -1 ? null : DateTimeImmutable::createFromFormat('U', strval($this->expire));
     }
 
     public function addpage(string $page): void
@@ -66,6 +68,11 @@ class Url extends Item
     public function setmessage(string $message): void
     {
         $this->message = $message;
+    }
+
+    public function setaccepted(bool $accepted): void
+    {
+        $this->accepted = $accepted;
     }
 
     /**

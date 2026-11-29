@@ -167,8 +167,15 @@ $this->layout('layout_back', ['title' => 'URL management', 'stylesheets' => [$cs
                         <td class="timestamp nowrap" title="<?= $this->datemedium($url->timestampdate()) ?>">
                             <?= hrdi($url->timestampdate()->diff($now)) ?> ago
                         </td>
-                        <td class="expire nowrap" title="<?= $this->datemedium($url->expiredate()) ?>">
-                            <?php if ($url->expiredate() > $now) : ?>
+                        <td
+                            class="expire nowrap"
+                            <?php if($url->expire !== -1) : ?>
+                                title="<?= $this->datemedium($url->expiredate()) ?>"
+                            <?php endif ?>   
+                        >
+                            <?php if ($url->expire === -1) : ?>
+                                never
+                            <?php elseif ($url->expiredate() > $now) : ?>
                                 in <?= hrdi($url->expiredate()->diff($now)) ?>
                             <?php else : ?>
                                 expired

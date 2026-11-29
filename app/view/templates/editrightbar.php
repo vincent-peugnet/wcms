@@ -81,7 +81,12 @@
                             <li title="🔗 <?= $url ?>&#013;
 <?= $urls[$url]->response < 100 ? '❌' : '💡 ' . $urls[$url]->response  ?> <?= $urls[$url]->message ?>&#013;
 ⏱️ checked <?= hrdi($urls[$url]->timestampdate()->diff($now)) ?> ago&#013;
-⏳️ expire in <?= hrdi($urls[$url]->expiredate()->diff($now)) ?>"
+<?php if($urls[$url]->expire === -1) : ?>
+⏳️ never
+<?php else : ?>
+⏳️ expire in <?= hrdi($urls[$url]->expiredate()->diff($now)) ?>
+<?php endif ?>
+"
                             >
                         <?php else : ?>
                             <li title="<?= $url ?>">

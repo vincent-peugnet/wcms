@@ -29,18 +29,36 @@
         <details name="menu" id="edit" class="dropdown">
             <summary>Edit</summary>
             <div class="dropdown-content">
-                <div class="dropdown-section">
-                    <h3>Checking</h3>
-                    <i>Re-check selected URLs</i>
-                    <form action="<?= $this->url('urledit') ?>" method="post" id="urledit">
+                <form action="<?= $this->url('urledit') ?>" method="post" id="urledit">
+                    <div class="dropdown-section">
+                        <h3>Checking</h3>
+                        <i>Re-check selected URLs</i>
                         <p class="field submit-field">
-                            <button type="submit" name="action" value="check">
+                            <button type="submit" name="action" value="recheck">
                                 <i class="fa fa-refresh"></i>
                                 <span>re-check</span>
                             </button>
                         </p>
-                    </form>
-                </div>
+                    </div>
+                    <div class="dropdown-section">
+                        <h3>Override</h3>
+                        <i>Force state of selected URLs</i>
+                        <p class="field">
+                            <label for="ok">OK</label>
+                            <input type="radio" name="accepted" value="1" id="ok">
+                        </p>
+                        <p class="field">
+                            <label for="dead">dead</label>
+                            <input type="radio" name="accepted" value="0" id="dead">
+                        </p>
+                        <p class="field submit-field">
+                            <button type="submit" name="action" value="override">
+                                <i class="fa fa-bolt"></i>
+                                <span>override</span>
+                            </button>
+                        </p>
+                    </div>
+                </form>
             </div>
         </details>
 

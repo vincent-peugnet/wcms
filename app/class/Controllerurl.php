@@ -3,6 +3,7 @@
 namespace Wcms;
 
 use AltoRouter;
+use LogicException;
 use RuntimeException;
 use Wcms\Exception\Filesystemexception\Notfoundexception;
 
@@ -45,15 +46,36 @@ class Controllerurl extends Controller
         ]);
     }
 
-    public function edit(): void
+    public function edit(): never
     {
-        $this->urlmanager->timeout = 6;
         $ids = $_POST['id'] ?? [];
 
         if (empty($ids)) {
             $this->sendflashmessage('no selected URL', self::FLASH_WARNING);
             $this->routedirect('url');
         }
+
+        switch ($_POST['action']) {
+            case 'recheck':
+                $this->recheck($ids);
+                break;
+
+            case 'override':
+                $this->override($ids);
+                break;
+
+            default:
+                throw new LogicException('unused urledit POST action value');
+        }
+        $this->routedirect('url');
+    }
+
+    /**
+     * @param string[] $ids                 selected URL IDs
+     */
+    protected function recheck(array $ids): void
+    {
+        $this->urlmanager->timeout = 6;
 
         foreach ($ids as $id) {
             if (!$this->urlmanager->iscached($id)) {
@@ -69,8 +91,31 @@ class Controllerurl extends Controller
             Logger::errorex($e);
             $this->sendflashmessage('an error occured: ' . $e->getMessage(), self::FLASH_ERROR);
         }
+    }
 
-        $this->routedirect('url');
+    /**
+     * @param string[] $ids                 selected URL IDs
+     */
+    protected function override(array $ids): void
+    {
+        if (!isset($_POST['accepted'])) {
+            $this->sendflashmessage('nothing to override', self::FLASH_WARNING);
+            $this->routedirect('url');
+        }
+
+        $accepted = boolval($_POST['accepted']);
+
+        try {
+            foreach ($ids as $id) {
+                $this->urlmanager->override($id, $accepted, $this->user->id());
+            }
+            $this->urlmanager->savecache();
+            $count = count($ids);
+            $this->sendflashmessage("$count URL(s) were overwritten", self::FLASH_SUCCESS);
+        } catch (RuntimeException $e) {
+            Logger::errorex($e);
+            $this->sendflashmessage('an error occured: ' . $e->getMessage(), self::FLASH_ERROR);
+        }
     }
 
     public function flushurlcache(): never

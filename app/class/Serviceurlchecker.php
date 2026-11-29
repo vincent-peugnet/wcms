@@ -85,7 +85,7 @@ class Serviceurlchecker
     public function check(string $url): bool
     {
         if ($this->iscachedandvalid($url)) {
-            return $this->responseisaccepted($this->urls[$url]->response);
+            return $this->urls[$url]->accepted;
         } elseif (!$this->cacheonly) {
             $this->queue[] = $url;
         }
@@ -199,10 +199,39 @@ class Serviceurlchecker
         if (!key_exists($url, $this->urls)) {
             return false;
         }
+        if ($this->urls[$url]->expire === -1) { // URL cache never expire
+            return true;
+        }
         if ($this->urls[$url]->expire < time()) {
             return false;
         }
         return true;
+    }
+
+    /**
+     * Override accepted state of given URL
+     *
+     * - Set code to `600` which is an illegal HTTP response
+     * - Message indicate which user did the override
+     * - Set timestamp to now
+     *
+     * Cache need to be saved after override to make it permanent
+     *
+     * @throws RuntimeException if URL is not stored in cache
+     */
+    public function override(string $url, bool $accepted, string $username): void
+    {
+        if (!key_exists($url, $this->urls)) {
+            throw new RuntimeException('URL is not stored in cache');
+        }
+
+        $url = $this->urls[$url];
+
+        $url->accepted = $accepted;
+        $url->setresponse(600);
+        $url->settimestamp(time());
+        $url->setmessage("overwritten by user $username");
+        $url->setexpire(-1);
     }
 
     /**
