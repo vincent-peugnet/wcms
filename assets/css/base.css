@@ -315,12 +315,6 @@ main section thead.sticky {
     z-index: 5;
     box-shadow: 0 0 15px #0000001f;
 }
-  
-/* --------------------------------------------------------- all tables */
-
-table a {
-    color: var(--text3-color);
-}
 
 
 /* --------------------------------------------------------- dropdowns */

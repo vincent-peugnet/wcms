@@ -52,7 +52,6 @@ details { }
 - `--main-color` should be light (light theme), used both as background and text color
 - `--text-color` should be dark (light theme)
 - `--text2-color` should be light (light theme)
-- `--text3-color` should be dark (light theme)
 - `--primary-background-color` should be light (light theme), visible erverywhere
 - `--secondary-background-color` should be light (light theme), accent color used on navbars, dropdowns sections, table headings
 - `--tertiary-background-color`, is the desktop background color. No text should be used over it.

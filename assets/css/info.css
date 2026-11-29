@@ -88,7 +88,7 @@ main section h1 {
     margin-block: 3em .5em;
     font-size: clamp(3em, 3vw, 6em);
     background: none;
-    color: var(--text3-color);
+    color: var(--text-color);
     padding: 0;
 }
 
