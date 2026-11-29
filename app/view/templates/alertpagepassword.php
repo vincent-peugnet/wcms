@@ -1,6 +1,4 @@
-<?php
-
-$this->layout('layout_alert', ['subtitle' => $subtitle]) ?>
+<?php $this->layout('layout_alert', ['type' => 'pagepassword', 'subtitle' => $subtitle]) ?>
 
 
 <?php $this->start('alert') ?>

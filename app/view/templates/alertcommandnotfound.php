@@ -1,4 +1,4 @@
-<?php $this->layout('layout_alert') ?>
+<?php $this->layout('layout_alert', ['type' => 'commandnotfound']) ?>
 
 <?php $this->start('alert') ?>
 

@@ -1380,6 +1380,23 @@ LDAP users cannot be created from the user management interface. User may be con
 But it's possible to automatically create new user as they connect for the first time using LDAP. To do this, __a default user class__ must be set in the admin panel.
 
 
+### Alert pages
+
+Alert pages are the one showed to visitors when a page is private, not published (see [privacy](#privacy)). It's also used when a page ask for a password, doesn't exist, or when an error occured with random page tool, or comment system.
+
+They can be customized in a limited way in the dedicted admin section. The main title can be set, a link may be added in the bottom and the text can be ajusted in some cases.
+
+Styling them is also possible using the `alert.css` stylsheet, also editable in the same panel. This real file is stored in `media/alert.css`, so it can be edited with other tools.
+
+To help you customize the style of the different alert pages, their type is indicated in the `<html>` tag, as an attribute called `data-alert`. As an example, to apply a rule only on the `pagepassword` alert, one can use this CSS selector :
+
+```css
+[data-type="pagepassword"] {
+    /** rules */
+}
+```
+
+
 ### Log file
 
 W generate a log file called `w_error.log` located at the root of W installation path. It's also possible to browse a simplified version in the Web interface from the admin interface.

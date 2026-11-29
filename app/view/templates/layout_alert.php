@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html data-type="<?= $type ?>">
     <head>
         <link href="<?= Wcms\Model::csspath() ?>alert.css" rel="stylesheet" />
         <meta name="viewport" content="width=device-width">
