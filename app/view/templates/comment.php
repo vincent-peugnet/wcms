@@ -194,7 +194,7 @@ $this->layout('layout_back', ['title' => 'Comments management', 'stylesheets' =>
                                 </td>
                                 <td>
                                     <?php if ($comment instanceof Wcms\Commentvisitor) : ?>
-                                        <a target="_blank" href="<?= $comment->website() ?>"><?= ltrim(substr($comment->website(), 6), "\/") ?></a>
+                                        <a target="_blank" href="<?= $this->e($comment->website()) ?>"><?= ltrim(substr($comment->website(), 6), "\/") ?></a>
                                     <?php endif ?>
                                 </td>
                                 <td style="<?= $comment->color() === null ? '' : 'background: ' . $comment->color() ?>">
@@ -233,7 +233,7 @@ $this->layout('layout_back', ['title' => 'Comments management', 'stylesheets' =>
                                     <span class="color" style="background: <?= $comment->color() ?>"></span>
                                 <?php endif ?>
                                 <?php if ($comment instanceof Wcms\Commentvisitor) : ?>
-                                    <a target="_blank" href="<?= $comment->website() ?>" class="website"><?= ltrim(substr($comment->website(), 6), "\/") ?></a>
+                                    <a target="_blank" href="<?= $this->e($comment->website()) ?>" class="website"><?= ltrim(substr($comment->website(), 6), "\/") ?></a>
                                 <?php endif ?>
                             </span>
                             <span class="date" title="<?= $this->datemedium($comment->date()) ?>">
