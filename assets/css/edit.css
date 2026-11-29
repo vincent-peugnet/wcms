@@ -38,10 +38,10 @@
 /* overwrites global behavior */
 .toggle-panel-content summary {
     list-style: none;
-    background-color: var(--outline-background-color);
+    background-color: var(--secondary-background-color);
     font-size: 1em;
     padding: var(--spacing);
-    color: var(--outline-color);
+    color: var(--text-color);
 }
 
 /* open / closed metadata informations */
