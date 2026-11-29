@@ -2,7 +2,7 @@
 
 use Wcms\Config;
 
- $this->layout('backlayout', ['title' => 'home', 'favicon' => '', 'theme' => $theme, 'stylesheets' => [
+ $this->layout('layout_back', ['title' => 'home', 'favicon' => '', 'theme' => $theme, 'stylesheets' => [
     Wcms\Model::jspath() . 'home.bundle.css',
     $css . 'back.css',
     $css . 'tagify.css',

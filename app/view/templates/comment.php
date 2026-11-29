@@ -1,6 +1,6 @@
 <?php
 
-$this->layout('backlayout', ['title' => 'Comments management', 'stylesheets' => [$css . 'back.css', $css . 'comment.css'], 'theme' => $theme]) ?>
+$this->layout('layout_back', ['title' => 'Comments management', 'stylesheets' => [$css . 'back.css', $css . 'comment.css'], 'theme' => $theme]) ?>
 
 
 <?php $this->start('page') ?>

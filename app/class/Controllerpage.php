@@ -154,7 +154,10 @@ class Controllerpage extends Controller
         // Check page password
         if (!empty($this->page->password())) {
             if (empty($_POST['pagepassword']) || $_POST['pagepassword'] !== $this->page->password()) {
-                $this->showtemplate('pagepassword', ['pageid' => $this->page->id()]);
+                $this->showtemplate('alertpagepassword', [
+                    'pageid' => $this->page->id(),
+                    'subtitle' => Config::passwordprotected(),
+                ]);
             }
         }
 

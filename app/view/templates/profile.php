@@ -1,6 +1,6 @@
 <?php
     use Wcms\Model;
-    $this->layout('backlayout', ['title' => 'profile', 'stylesheets' => [$css . 'back.css', $css . 'profile.css'], 'theme' => $theme]) 
+    $this->layout('layout_back', ['title' => 'profile', 'stylesheets' => [$css . 'back.css', $css . 'profile.css'], 'theme' => $theme]) 
 ?>
 
 <?php $this->start('page') ?>

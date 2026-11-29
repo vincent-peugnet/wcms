@@ -1,5 +1,5 @@
 <?php
-    $this->layout('backlayout', ['title' => '✏ ' . $this->e($page->title()), 'theme' => $theme, 'stylesheets' => [
+    $this->layout('layout_back', ['title' => '✏ ' . $this->e($page->title()), 'theme' => $theme, 'stylesheets' => [
         Wcms\Model::jspath() . 'edit.bundle.css',
         $css . 'tagify.css',
         $css . 'edit.css',

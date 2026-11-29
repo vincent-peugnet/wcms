@@ -1,4 +1,4 @@
-<?php $this->layout('alertlayout', ['subtitle' => 'Comment error']) ?>
+<?php $this->layout('layout_alert', ['subtitle' => 'Comment error']) ?>
 
 <?php $this->start('alert') ?>
 

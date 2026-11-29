@@ -1,6 +1,6 @@
 <?php
 
-$this->layout('backlayout', ['title' => 'URL management', 'stylesheets' => [$css . 'back.css', $css . 'url.css'], 'theme' => $theme]) ?>
+$this->layout('layout_back', ['title' => 'URL management', 'stylesheets' => [$css . 'back.css', $css . 'url.css'], 'theme' => $theme]) ?>
 
 
 <?php $this->start('page') ?>

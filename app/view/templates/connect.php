@@ -1,4 +1,4 @@
-<?php $this->layout('backlayout', ['title' => 'Connect', 'description' => 'connect', 'stylesheets' => [$css . 'back.css', $css . 'connect.css'], 'theme' => $theme]) ?>
+<?php $this->layout('layout_back', ['title' => 'Connect', 'description' => 'connect', 'stylesheets' => [$css . 'back.css', $css . 'connect.css'], 'theme' => $theme]) ?>
 
 
 <?php $this->start('page') ?>

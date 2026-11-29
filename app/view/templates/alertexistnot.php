@@ -1,11 +1,11 @@
-<?php $this->layout('alertlayout', ['subtitle' => $subtitle]) ?>
+<?php $this->layout('layout_alert', ['subtitle' => $subtitle]) ?>
 
 <?php $this->start('alert') ?>
 
 <?php if ($user->isvisitor() && Wcms\Config::existnotpass()) : ?>
 
     <p>
-        <?php $this->insert('alertform', ['id' => $page->id()]) ?>
+        <?php $this->insert('macro_alertform', ['id' => $page->id()]) ?>
     </p>
 
 <?php endif ?>

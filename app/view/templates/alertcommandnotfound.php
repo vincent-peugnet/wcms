@@ -1,4 +1,4 @@
-<?php $this->layout('alertlayout') ?>
+<?php $this->layout('layout_alert') ?>
 
 <?php $this->start('alert') ?>
 

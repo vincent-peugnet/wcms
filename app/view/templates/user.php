@@ -1,6 +1,6 @@
 <?php
 
-$this->layout('backlayout', ['title' => 'user', 'stylesheets' => [$css . 'back.css', $css . 'user.css'], 'theme' => $theme]) ?>
+$this->layout('layout_back', ['title' => 'user', 'stylesheets' => [$css . 'back.css', $css . 'user.css'], 'theme' => $theme]) ?>
 
 
 <?php $this->start('page') ?>

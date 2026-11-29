@@ -1,4 +1,4 @@
-<?php $this->layout('backlayout', ['title' => 'media', 'stylesheets' => [$css . 'back.css', $css . 'media.css', $cssfont], 'theme' => $theme]) ?>
+<?php $this->layout('layout_back', ['title' => 'media', 'stylesheets' => [$css . 'back.css', $css . 'media.css', $cssfont], 'theme' => $theme]) ?>
 
 <?php $this->start('page') ?>
 

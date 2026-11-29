@@ -1,4 +1,4 @@
-<?php $this->layout('alertlayout', ['subtitle' => '']) ?>
+<?php $this->layout('layout_alert', ['subtitle' => '']) ?>
 
 
 

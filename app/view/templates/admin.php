@@ -1,4 +1,4 @@
-<?php $this->layout('backlayout', ['title' => 'admin', 'theme' => $theme, 'stylesheets' => [
+<?php $this->layout('layout_back', ['title' => 'admin', 'theme' => $theme, 'stylesheets' => [
     Wcms\Model::jspath() . 'admin.bundle.css',
     $css . 'back.css',
     $css . 'tagify.css',
