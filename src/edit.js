@@ -114,6 +114,33 @@ function markerDragHandler(e) {
     changed();
 }
 
+/* ________________ LIGH DARK THEME ____________ */
+
+function getAutoTheme() {
+    if (window.matchMedia) {
+        if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            return 'monokai';
+        } else {
+            return 'default';
+        }
+    }
+    return 'default';
+}
+
+function updateAutoTheme() {
+    if (theme === 'auto') {
+        for (const editor of editors) {
+            editor.setOption('theme', getAutoTheme());
+        }
+    }
+}
+
+if (window.matchMedia) {
+    var colorSchemeQuery = window.matchMedia('(prefers-color-scheme: dark)');
+    colorSchemeQuery.addEventListener('change', updateAutoTheme);
+}
+
+
 /* ________________ CODE MIRROR ________________ */
 
 CodeMirror.defineSimpleMode('wcms', {
@@ -280,7 +307,7 @@ window.addEventListener('load', () => {
     initForm();
     initWorkspaceForm();
     if (theme !== 'none') {
-        initEditors(theme);
+        initEditors(theme === 'auto' ? getAutoTheme() : theme);
     }
     initEditFeatures();
     activateCloseSubmenus();
@@ -523,17 +550,16 @@ function fontSizeChangeHandler(e) {
  * @param {InputEvent} e
  */
 function themeChangeHandler(e) {
-    if (theme === e.target.value) {
-        return;
-    }
+    let newTheme = e.target.value === 'auto' ? getAutoTheme() : e.target.value;
+
     if (theme === 'none') {
-        initEditors(e.target.value);
+        initEditors(newTheme);
     } else {
         for (const editor of editors) {
-            if (e.target.value === 'none') {
+            if (newTheme === 'none') {
                 editor.toTextArea();
             } else {
-                editor.setOption('theme', e.target.value);
+                editor.setOption('theme', newTheme);
             }
         }
     }

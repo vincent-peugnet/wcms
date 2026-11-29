@@ -25,7 +25,7 @@ class Workspace extends Item
     protected int $fontsize = 15;
     protected string $mediadisplay = self::LIST;
     protected string $commentdisplay = self::TIMELINE;
-    protected string $highlighttheme = self::THEME_DEFAULT;
+    protected string $highlighttheme = self::THEME_AUTO;
 
     /** Proportionnal Markdown headings */
     protected bool $markdownheading = true;
@@ -42,7 +42,8 @@ class Workspace extends Item
     public const THEME_DEFAULT = 'default';
     public const THEME_MONOKAI = 'monokai';
     public const THEME_NONE = 'none';
-    public const THEMES = [self::THEME_DEFAULT, self::THEME_MONOKAI, self::THEME_NONE];
+    public const THEME_AUTO = 'auto';
+    public const THEMES = [self::THEME_DEFAULT, self::THEME_MONOKAI, self::THEME_NONE, self::THEME_AUTO];
 
     /**
      * If no data is provided (or set to null), Workspace will use the default config
