@@ -33,6 +33,10 @@
                     <div class="dropdown-section">
                         <h3>Checking</h3>
                         <i>Re-check selected URLs</i>
+                        <p class="field">
+                            <label for="timeout">seconds of timeout</label>
+                            <input type="number" name="timeout" id="timeout" value="6" min="1" max="20">
+                        </p>
                         <p class="field submit-field">
                             <button type="submit" name="action" value="recheck">
                                 <i class="fa fa-refresh"></i>

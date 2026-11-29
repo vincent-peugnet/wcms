@@ -75,7 +75,18 @@ class Controllerurl extends Controller
      */
     protected function recheck(array $ids): void
     {
-        $this->urlmanager->timeout = 6;
+        if (!isset($_POST['timeout'])) {
+            throw new LogicException('POST timeout value is not set');
+        }
+
+        $timeout = intval($_POST['timeout']);
+
+        if ($timeout < 1 || $timeout > 20) {
+            $this->sendflashmessage('invalid timeout', self::FLASH_WARNING);
+            $this->routedirect('url');
+        }
+
+        $this->urlmanager->timeout = $timeout;
 
         foreach ($ids as $id) {
             if (!$this->urlmanager->iscached($id)) {
