@@ -211,10 +211,10 @@ main div#graph {
 /* Quick and Dirty implementation, should be refactored with Edit view left bar */
 #filter summary {
     list-style: none;
-    background-color: var(--secondary-background-color);
+    background-color: var(--outline-background-color);
     font-size: 1em;
     padding: var(--spacing);
-    color: var(--text-color);
+    color: var(--outline-color);
 }
 
 /* open / closed metadata informations */

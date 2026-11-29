@@ -34,15 +34,14 @@
 /* overwrites global behavior */
 #leftbar .toggle-panel-content, #rightbar .toggle-panel-content {
     padding: 0;
-    background-color: var(--tertiary-background-color);
 }
 /* overwrites global behavior */
 .toggle-panel-content summary {
     list-style: none;
-    background-color: var(--secondary-background-color);
+    background-color: var(--outline-background-color);
     font-size: 1em;
     padding: var(--spacing);
-    color: var(--text-color);
+    color: var(--outline-color);
 }
 
 /* open / closed metadata informations */

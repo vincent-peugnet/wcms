@@ -55,9 +55,9 @@ details { }
 - `--text3-color` should be dark (light theme)
 - `--primary-background-color` should be light (light theme), visible erverywhere
 - `--secondary-background-color` should be light (light theme), accent color used on navbars, dropdowns sections, table headings
-- `--tertiary-background-color`, should be light (light theme), used on body, page metadata
+- `--tertiary-background-color`, is the desktop background color. No text should be used over it.
 - `--code-background-color`, `--code-color` should be contrasted enough
-- `--outline-background-color`, `--outline-color` should be contrasted enough, highlights slected items, hovered table rows
+- `--outline-background-color`, `--outline-color` should be contrasted enough, highlights slected items, hovered table rows, summary of details elements
 - `--button-background-color`, `--button-color` should be contrasted enough
 - `--input-background-color`, `--input-color` should be contrasted enough
 
