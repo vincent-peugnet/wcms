@@ -6,7 +6,7 @@ $this->layout('readerlayout') ?>
 
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width" />
-    <title>🔑</title>
+    <title>🔑 <?= $this->e(Wcms\Config::passwordprotected()) ?></title>
     <link href="<?= Wcms\Model::csspath() ?>alert.css" rel="stylesheet" />
     <meta name="viewport" content="width=device-width">
 
@@ -18,7 +18,7 @@ $this->layout('readerlayout') ?>
 
         <main class="alert">
 
-            <h1>This page is password protected</h1>
+            <h1><?= $this->e(Wcms\Config::passwordprotected()) ?></h1>
 
             <form action="<?= $this->url('pagereadpost', ['page' => $pageid]) ?>" method="post">
                 <label for="pagepassword">Page password</label>

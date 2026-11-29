@@ -361,6 +361,14 @@
             <input type="checkbox" name="notpublishedpass" id="notpublishedpass" value="1" <?= Wcms\Config::notpublishedpass() ? 'checked' : '' ?> form="admin">
         </p>
 
+
+        <h3>Password protected</h3>
+
+        <p class="field">
+            <label for="passwordprotected">Text to show when a page is password protected.</label>
+            <input type="text" name="passwordprotected" id="passwordprotected" value="<?= $this->e(Wcms\Config::passwordprotected()) ?>" form="admin">
+        </p>
+
         <h3>CSS</h3>
 
         <p class="field">

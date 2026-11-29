@@ -22,6 +22,7 @@ abstract class Config
     protected static string $existnot = 'This page does not exist yet';
     protected static string $private = 'This page is private';
     protected static string $notpublished = 'This page is not published';
+    protected static string $passwordprotected = 'This page is password protected';
     protected static bool $existnotpass = false;
     protected static bool $privatepass = false;
     protected static bool $notpublishedpass = false;
@@ -352,6 +353,11 @@ abstract class Config
         return self::$notpublished;
     }
 
+    public static function passwordprotected(): string
+    {
+        return self::$passwordprotected;
+    }
+
     public static function existnotpass(): bool
     {
         return self::$existnotpass;
@@ -643,6 +649,11 @@ abstract class Config
     public static function setnotpublished(string $notpublished): void
     {
         self::$notpublished = strip_tags($notpublished);
+    }
+
+    public static function setpasswordprotected(string $passwordprotected): void
+    {
+        self::$passwordprotected = strip_tags($passwordprotected);
     }
 
     public static function setexistnotpass(bool $existnotpass): void
