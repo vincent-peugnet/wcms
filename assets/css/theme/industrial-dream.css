@@ -23,8 +23,12 @@ input, textarea  {
     border-color: #333 #666 #666 #333; 
 }
 
-input[type="submit"], button, select {
+input[type="submit"], button, select, a.button {
     border: outset 2px;
+}
+
+table a.button {
+    border: none;
 }
 
 .block {

@@ -142,7 +142,7 @@ main section h1 {
 
 #manual pre {
     padding: var(--half-spacing) var(--spacing);
-    background-color: var(--code-color);
+    background-color: light-dark(var(--code-color), var(--code-background-color));
     white-space: pre-wrap;
     border-radius: var(--radius);
     line-height: 1.4;
@@ -163,8 +163,8 @@ main section h1 {
     display: inline;
     padding: var(--half-spacing);
     border-radius: var(--radius);
-    background-color: var(--code-color);
-    color: var(--code-background-color) !important;
+    background-color: light-dark(var(--code-color), var(--code-background-color));
+    color: light-dark(var(--code-background-color), var(--code-color)) !important;
 }
 
 #manual pre code  {

@@ -25,7 +25,7 @@ media queries
     white-space: nowrap;
     color: var(--code-color) !important;
     background-color: var(--code-background-color);
-    padding: 2px;
+    padding: var(--half-padding);
     font-family: monospace;
     width: 100%;
     border: none;

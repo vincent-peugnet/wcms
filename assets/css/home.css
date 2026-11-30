@@ -19,7 +19,7 @@
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
-    padding: var(--half-spacing) var(--spacing);
+    padding: var(--padding) var(--padding);
 }
 
 /* currently selected bookmark */
