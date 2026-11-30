@@ -22,6 +22,8 @@
     --padding: 7px;
     --font-family: 'IBM Plex Sans', sans;
     --gap: 3px;
+
+    --blend: 85%;
 }
 
 body {

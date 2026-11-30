@@ -1,34 +1,40 @@
 :root {
-    --text-color: black;
+    color-scheme: light dark;
+    --text-color: light-dark( black, white);
     --text2-color: white;
-    --main-color: blue;
-    --secondary-background-color: #ddd;
-    --code-background-color: black;
-    --code-color: white;
-    --primary-background-color: #fdfdfd;
-    --tertiary-background-color: #aaa;
-    --outline-background-color: blue;
-    --outline-color: #ffffff;
-    --button-background-color: #000000;
-    --button-color: #ffffff;
-    --input-color: black;
-    --input-background-color: #ffffff;
-    color-scheme: light;
+    --main-color: light-dark(blue, #0000c0);
+    --secondary-background-color:  light-dark(#ddd, #383838);
+    --code-background-color: light-dark( black, black);
+    --code-color:  light-dark(#eeeeee, white);
+    --primary-background-color:  light-dark(#fbfbfb, #292929);
+    --tertiary-background-color:  light-dark(#aaa, #6a6a6a);
+    --outline-background-color: var(--main-color);
+    --outline-color: white;
+    --button-background-color: black;
+    --button-color: white;
+    --input-color: light-dark( black, #0f0f0f);
+    --input-background-color:  light-dark(#ffffff, #cfcfcf);
 }
 
 :root {
     --radius: 0;
-    --spacing: 7px;
-    --padding: 5px;
+    --spacing: 8px;
+    --padding: 8px;
     --font-family: 'IBM Plex Sans', sans;
+
+    --blend: 50%;
 }
 
 body {
     font-size: 15px;
 }
 
-input, button, select, textarea, .tagify {
+input, button, select, textarea, .tagify, a.button {
     border: solid 1px;
+}
+
+table a.button {
+    border: none;
 }
 
 main section table {
