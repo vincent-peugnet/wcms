@@ -1,0 +1,56 @@
+:root {
+    color-scheme: dark light;
+    --text-color: light-dark( black, red);
+    --text2-color: light-dark(white, red);
+    --main-color: light-dark(#f00, #2b0707);
+    --secondary-background-color:  light-dark(#ddd, #222);
+    --code-background-color: light-dark(#c70000, #111);
+    --code-color: light-dark(#ffc1c1, red);
+    --primary-background-color:  light-dark(#fbe7e7, #292929);
+    --tertiary-background-color:  light-dark(#c29494, #201717);
+    --outline-background-color: var(--main-color);
+    --outline-color: var(--text2-color);
+    --button-background-color: light-dark(#ffa6a6, black);
+    --button-color: light-dark( #3f1010, red);
+    --input-color: var(--button-color);
+    --input-background-color: var(--button-background-color);
+}
+
+:root {
+    --radius: 3px;
+    --spacing: 7px;
+    --padding: 7px;
+    --font-family: 'IBM Plex Sans', sans;
+    --gap: 3px;
+}
+
+body {
+    font-size: 15px;
+}
+
+input, button, select, textarea, .tagify, a.button {
+    border: solid 1px;
+}
+
+table a.button {
+    border: none;
+}
+
+main section table {
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+main section thead th {
+    border-bottom: solid 1px;
+}
+  
+
+#manual pre, #manual p code {
+    border: solid 1px #bd5656;
+}
+
+
+table td a.tag, .field .label-with-counter .counter, .level {
+    filter: saturate(0.7);
+}
