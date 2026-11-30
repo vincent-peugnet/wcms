@@ -4,6 +4,7 @@ namespace Wcms;
 
 use DateTimeImmutable;
 use DomainException;
+use LogicException;
 
 class User extends Item
 {
@@ -350,9 +351,14 @@ class User extends Item
      * Hash the password and set `$passwordhashed` to true.
      *
      * @return bool true in cas of success, otherwise false.
+     *
+     * @todo use Runtime instead of Logic exception
      */
     public function hashpassword(): bool
     {
+        if (empty($this->password)) {
+            throw new LogicException('hash password: password is empty');
+        }
         $hashedpassword = password_hash($this->password, PASSWORD_DEFAULT);
         if (!empty($hashedpassword)) {
             $this->password = $hashedpassword;

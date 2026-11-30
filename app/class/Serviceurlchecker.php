@@ -387,7 +387,7 @@ class Serviceurlchecker
      */
     public function savecache(): void
     {
-        Fs::writefile(Model::URLS_FILE, json_encode($this->urls, JSON_PRETTY_PRINT));
+        Fs::writefile(Model::URLS_FILE, json_encode($this->urls, JSON_PRETTY_PRINT), Config::dbfileperms());
     }
 
     /**

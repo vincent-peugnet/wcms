@@ -21,9 +21,6 @@ class Modelmedia extends Model
         'extension' => 'extension'
     ];
 
-    public const MEDIA_PERMISSION        = 0664;
-    public const MEDIA_FOLDER_PERMISSION = 0775;
-
     /** Characters that are authorized for cleaned media filename */
     public const ID_AUTHORIZED_CHARS                   = 'a-z0-9-_.';
 
@@ -359,7 +356,7 @@ class Modelmedia extends Model
             throw new RuntimeException("server response is $firstheader");
         }
         $file = curl_download($url);
-        Fs::writefile($target . basename($url), $file, self::MEDIA_PERMISSION);
+        Fs::writefile($target . basename($url), $file, Config::mediafileperms());
     }
 
     /**
@@ -405,7 +402,7 @@ class Modelmedia extends Model
                     }
                     if (
                         rename($media->getlocalpath(), $target . $media->filename()) &&
-                        chmod($target . $media->filename(), self::MEDIA_PERMISSION)
+                        chmod($target . $media->filename(), Config::mediafileperms())
                     ) {
                         $successcount++;
                     } else {
@@ -450,7 +447,7 @@ class Modelmedia extends Model
     {
         $newdir = $dir . DIRECTORY_SEPARATOR . $name;
         if (!is_dir($newdir)) {
-            return mkdir($newdir, self::MEDIA_FOLDER_PERMISSION);
+            return mkdir($newdir, Config::mediafolderperms());
         } else {
             return false;
         }

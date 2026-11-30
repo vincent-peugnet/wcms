@@ -59,7 +59,7 @@ class Servicetags
                 'color' => $txtcolor
             ];
         }
-        Fs::writefile(Model::TAGS_FILE, json_encode($tagdata, JSON_PRETTY_PRINT));
+        Fs::writefile(Model::TAGS_FILE, json_encode($tagdata, JSON_PRETTY_PRINT), Config::dbfileperms());
         $this->generatecssfile($tagdata);
         $this->generatejsfile(array_keys($tags));
         return $tagdata;

@@ -32,7 +32,7 @@ class Repository extends \JamesMoss\Flywheel\Repository
 
         // Ensure directory exists and we can write there
         if (!is_dir($this->path)) {
-            if (!@mkdir($this->path, WcmsConfig::dbperms(), true)) {
+            if (!@mkdir($this->path, WcmsConfig::dbfolderperms(), true)) {
                 throw new RuntimeException(sprintf('`%s` doesn\'t exist and can\'t be created.', $this->path));
             }
         } elseif (!is_writable($this->path)) {
@@ -72,7 +72,7 @@ class Repository extends \JamesMoss\Flywheel\Repository
     protected function write($path, $contents): bool
     {
         $ret = parent::write($path, $contents);
-        chmod($path, WcmsConfig::dbperms() & 0666);
+        chmod($path, WcmsConfig::dbfileperms() & 0666);
         return $ret;
     }
 }

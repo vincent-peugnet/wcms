@@ -13,7 +13,7 @@ use Wcms\Exception\Filesystemexception\Fileexception;
 abstract class Config
 {
     protected static string $pagetable = '';
-    protected static int $dbperms = Fs::FOLDER_PERMISSION;
+    protected static int $dbumask = 0007;
     protected static string $domain = '';
     protected static bool $secure = true;
     protected static string $basepath = '';
@@ -100,14 +100,14 @@ abstract class Config
     protected static string $ldapu = '';
     protected static int $ldapuserlevel = 0;
 
-    /** Allowed permissions for database folders */
-    public const DB_PERMS = [
-        0700,
-        0750,
-        0755,
-        0770,
-        0775,
-        0777,
+    /** Permission mask for database & media folders */
+    public const DB_UMASK = [
+        0077 => 'owner only',
+        0027 => 'owner only + group read',
+        0022 => 'owner only + all read',
+        0007 => 'owner and group',
+        0002 => 'owner and group + all read',
+        0000 => 'all',
     ];
 
     public const LANG_MIN = 2;
@@ -309,6 +309,36 @@ abstract class Config
         );
     }
 
+    /**
+     * Derivate media umask from database umask
+     */
+    public static function mediaumask(): int
+    {
+        return (self::$dbumask & 0022);
+    }
+
+    /** __________ folder and files permissions ___________ */
+
+    public static function mediafolderperms(): int
+    {
+        return (0777 & ~self::mediaumask());
+    }
+
+    public static function mediafileperms(): int
+    {
+        return (0666 & ~self::mediaumask());
+    }
+
+    public static function dbfolderperms(): int
+    {
+        return (0777 & ~self::dbumask());
+    }
+
+    public static function dbfileperms(): int
+    {
+        return (0666 & ~self::dbumask());
+    }
+
     // ________________________________________ G E T _______________________________________
 
     public static function pagetable(): string
@@ -316,9 +346,9 @@ abstract class Config
         return self::$pagetable;
     }
 
-    public static function dbperms(): int
+    public static function dbumask(): int
     {
-        return self::$dbperms;
+        return self::$dbumask;
     }
 
     public static function domain(): string
@@ -622,10 +652,10 @@ abstract class Config
         self::$pagetable = strip_tags($pagetable);
     }
 
-    public static function setdbperms(int $dbperms): void
+    public static function setdbumask(int $dbumask): void
     {
-        if (in_array($dbperms, self::DB_PERMS)) {
-            self::$dbperms = $dbperms;
+        if (key_exists($dbumask, self::DB_UMASK)) {
+            self::$dbumask = $dbumask;
         }
     }
 

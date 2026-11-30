@@ -7,17 +7,7 @@ use Wcms\Exception\Filesystemexception;
 
 class Wizard
 {
-    /**
-     * @var Modeluser
-     */
-    protected $usermanager;
-
     public const LOCK_FILE = 'config.wizard.lock';
-
-    public function __construct()
-    {
-        $this->usermanager = new Modeluser();
-    }
 
     /**
      * @throws RuntimeException             in case of error
@@ -26,7 +16,7 @@ class Wizard
     {
         if (self::islocked()) {
             throw new RuntimeException(
-                "missing config file, install wizard locked: delete 'config.wizard.lock' for access"
+                "missing config file but install wizard is locked: delete 'config.wizard.lock' for access"
             );
         }
 
@@ -38,7 +28,12 @@ class Wizard
     }
 
     /**
-     * @throws RuntimeException             in case of error
+     * Choose what to do depending on GET or POST
+     *
+     * GET: show the wizard form
+     * POST: process the wizard form
+     *
+     * @throws RuntimeException             in case of bad request method
      */
     protected function action(): void
     {
@@ -49,7 +44,7 @@ class Wizard
 
             case 'GET':
                 $this->form(
-                    count($this->usermanager->list([User::ADMIN])) === 0
+                    !file_exists(Model::DATABASE_DIR)
                 );
                 break;
 
@@ -59,35 +54,45 @@ class Wizard
     }
 
     /**
-     * @throws RuntimeException if default bookmark creation failed
+     * @throws RuntimeException if admin user creation failed, or writing config / wizard lock failed
      */
     protected function handler(): void
     {
         $msgs = [];
 
-        // admin user creation
-        if (isset($_POST['userinit'])) {
-            $user = new User($_POST['userinit']);
-            $user->setlevel(User::ADMIN);
-            $user->hashpassword();
-            $this->usermanager->add($user);
-            $msgs[] = 'user created';
-        }
-
         Config::hydrate($_POST['configinit']);
         Config::getdomain();
 
+        // stop the wizard if any errors in configuration
         $errors = Config::check();
         if (!empty($errors)) {
-            echo '<a href="">⬅️ back to form</a>';
             foreach ($errors as $error) {
                 echo "<p>❌ $error</p>";
             }
             exit;
         }
 
-        Config::savejson();
+        // admin user creation, only if config is valid
+        if (isset($_POST['userinit'])) {
+            $user = new User($_POST['userinit']);
+            $user->setlevel(User::ADMIN);
+            if (empty($user->password()) || empty($user->id())) {
+                // throw new RuntimeException('invalid admin user ID or password');
+                echo '<p>❌ invalid user</p>';
+                exit;
+            }
+            $user->hashpassword();
+            $usermanager = new Modeluser();
+            $usermanager->add($user);
+            $msgs[] = 'user created';
+        }
+
+        // after admin creation success: store config to prevent the wizard to appear
+
+        Config::savejson(); // write config to disk
         self::lock(); // lock the wizard
+
+        // WIZARD LOCKED
 
         // default pages
         if (boolval($_POST['defaultpages'])) {
@@ -201,12 +206,12 @@ class Wizard
             >
             <p class="help">Set the name of the folder that is going to store the pages</p>
             <h3>
-                <label for="dbperms">Database permissions</label>
+                <label for="dbumask">Database permissions</label>
             </h3>
-            <select name="dbperms" id="dbperms">
-                <?php foreach (Config::DB_PERMS as $perm) : ?>
-                    <option value="<?= $perm ?>" <?= $perm === Fs::FOLDER_PERMISSION ? 'selected' : '' ?>>
-                        <?= decoct($perm) ?>
+            <select name="configinit[dbumask]" id="dbumask">
+                <?php foreach (Config::DB_UMASK as $umask => $info) : ?>
+                    <option value="<?= $umask ?>" <?= $umask === Config::dbumask() ? 'selected' : '' ?>>
+                        <?= $info ?>
                     </option>
                 <?php endforeach ?>
             </select>
@@ -252,7 +257,13 @@ class Wizard
             <h3>
             <label for="admin">Identifier</label>
             </h3>
-            <input type="text" name="userinit[id]" id="admin" maxlength="<?= Model::MAX_ID_LENGTH ?>" required>
+            <input
+                type="text"
+                name="userinit[id]"
+                id="admin"
+                maxlength="<?= Model::MAX_ID_LENGTH ?>"
+                required
+            >
             </div>
             <div>
             <h3>
