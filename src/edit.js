@@ -140,7 +140,6 @@ if (window.matchMedia) {
     colorSchemeQuery.addEventListener('change', updateAutoTheme);
 }
 
-
 /* ________________ CODE MIRROR ________________ */
 
 CodeMirror.defineSimpleMode('wcms', {
