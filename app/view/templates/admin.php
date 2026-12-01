@@ -151,6 +151,29 @@
 
         </p>
 
+        <h3>Permissions</h3>
+
+        <p class="info">
+            This will only change permissions for <strong>newly created files</strong>.
+            You need to manually update permissions of already existing files.
+        </p>
+
+        <p class="field">
+            <label for="dbumask">database permissions</label>
+            <select name="dbumask" id="dbumask" form="admin">
+                <?php foreach (Wcms\Config::DB_UMASK as $umask => $info) : ?>
+                    <option value="<?= $umask ?>" <?= $umask === Wcms\Config::dbumask() ? 'selected' : '' ?>>
+                        <?= $info ?>
+                    </option>
+                <?php endforeach ?>
+            </select>
+        </p>
+
+        <p class="info">
+            Media folder is also influenced by this setting, but will remain readable by all.
+        </p>
+
+
     </div>
 
     <div class="grid-item"  id="interface">
