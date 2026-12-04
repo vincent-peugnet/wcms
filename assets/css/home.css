@@ -154,6 +154,8 @@ td.date, td.datemodif, td.datecreation {
     text-wrap: nowrap;
 }
 
+/* ----------------------------- limit */
+
 main .limit {
     padding: var(--padding);
     background: var(--secondary-background-color);
@@ -162,6 +164,18 @@ main .limit {
     display: flex;
     justify-content: center;
     gap: var(--gap);
+}
+
+main .limit .button {
+  border-radius: 0;
+}
+
+main .limit .button:first-of-type {
+  border-radius: var(--radius) 0 0 var(--radius);
+}
+
+main .limit .button:last-of-type {
+  border-radius: 0 var(--radius) var(--radius) 0;
 }
 
 /* --------------------------------------------------------- graph view */

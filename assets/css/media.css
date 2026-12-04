@@ -50,8 +50,11 @@ table#dirlist {
     width: 18px; /** fix the icons width */
 }
 
-#dirlist td {
-    border-radius: var(--radius);
+#dirlist td.filename {
+  border-radius: var(--radius) 0 0 var(--radius);
+}
+#dirlist td.filecount {
+  border-radius: 0 var(--radius) var(--radius) 0;
 }
 
 #dirlist .filecount {
