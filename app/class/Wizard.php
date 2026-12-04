@@ -58,8 +58,6 @@ class Wizard
      */
     protected function handler(): void
     {
-        $msgs = [];
-
         Config::hydrate($_POST['configinit']);
         Config::getdomain();
 
@@ -84,15 +82,16 @@ class Wizard
             $user->hashpassword();
             $usermanager = new Modeluser();
             $usermanager->add($user);
-            $msgs[] = 'user created';
+            Logger::info("install wizard: admin user created: '%s'", $user->id());
 
             // create default personal bookmark
             try {
                 $bookmarkmanager = new Modelbookmark();
                 $bookmarkmanager->addauthorbookmark($user);
+                Logger::info("install wizard: personal bookmarks created for user: '%s'", $user->id());
             } catch (RuntimeException $e) {
                 // don't stop in case of error, just log it
-                Logger::error('install wizard: create personal auhtor bookmark: %s', $e->getMessage());
+                Logger::error('install wizard: create personal bookmarks: %s', $e->getMessage());
             }
         }
 
@@ -108,9 +107,10 @@ class Wizard
             try {
                 $pagemanager = new Modelpage(Config::pagetable());
                 $pagemanager->usedefaults();
+                Logger::info('install wizard: default pages created');
             } catch (RuntimeException $e) {
-                // Just log a warning as the wizard will be skipped on reload and it's not a big problem
-                Logger::warning('install wizard: default pages creation: %s', $e->getMessage());
+                // Just log as the wizard will be skipped on reload and it's not a big problem
+                Logger::error('install wizard: default pages creation: %s', $e->getMessage());
             }
         }
 
@@ -119,10 +119,10 @@ class Wizard
             try {
                 $bookmarkmanager = new Modelbookmark();
                 $bookmarkmanager->defaults();
-                $msgs[] = 'default bookmarks created';
+                Logger::info('install wizard: default bookmarks created');
             } catch (RuntimeException $e) {
-                // Just log a warning as the wizard will be skipped on reload and it's not a big problem
-                Logger::warning('install wizard: default bookmarks creation: %s', $e->getMessage());
+                // Just log as the wizard will be skipped on reload and it's not a big problem
+                Logger::error('install wizard: default bookmarks creation: %s', $e->getMessage());
             }
         }
 
