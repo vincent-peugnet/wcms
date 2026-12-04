@@ -78,7 +78,6 @@ main section {
 /* for fields with counters, manage space between label and counter  */
 .field .label-with-counter {
     display: flex;
-    max-width: 180px;
 }
 
 .field .label-with-counter .label {

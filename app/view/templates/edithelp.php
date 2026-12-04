@@ -22,7 +22,7 @@
         <li><kbd>CTRL</kbd> + <kbd>SHIFT</kbd> + <kbd>F</kbd></li>
     </ul>
 
-    <h4>Markdown synthax</h4>
+    <h4>Markdown syntax</h4>
     <ul>
         <li><code>[<i>hello</i>](<i>PAGE_ID/URL</i>)</code>link</li>
         <li><code>![<i>alt</i>](<i>imagepath</i>)</code>img</li>
@@ -37,7 +37,7 @@
         <li><code>------</code>horizontal line</li>
     </ul>
 
-    <h4>W synthax</h4>
+    <h4>W syntax</h4>
     <ul>
         <li><code>[[<i>page_id</i>]]</code> wiki link</li>
         <li><code>%TITLE%</code> print page title</li>
@@ -50,9 +50,9 @@
         <li><code>%MEDIA?<i>option</i>=<i>value</i>%</code> generate media list</li>
     </ul>
 
-    <h4>BODY synthax</h4>
+    <h4>BODY syntax</h4>
     <ul>
-        <li><code>%<i>ELEMENT</i>?<i>option</i>=<i>value</i>%</code> include specified element</li>
+        <li><code>%CONTENT?<i>option</i>=<i>value</i>%</code> include content</li>
     </ul>
 
     <p>

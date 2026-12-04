@@ -194,6 +194,9 @@ textarea#editcontent {
 
 aside #errors li {
     padding: var(--padding);
+    user-select: all;
+    font-size: var(--size-small);
+    line-height: 1.5;
 }
 
 
@@ -229,10 +232,10 @@ aside #errors li {
 
 #external-links li {
     font-size: smaller;
-    padding: var(--half-padding);
+    padding: var(--padding);
 }
 
-#external-links li:hover, #internal-links tr:hover, #stats tr:hover {
+#external-links li:hover, #internal-links tr:hover, #stats tr:hover, #errors li:hover {
     background-color: var(--outline-background-color);
     color: var(--outline-color);
 }
@@ -253,26 +256,32 @@ aside #errors li {
     min-width: 250px;
 }
 
+#help > * {
+    padding: var(--padding);
+}
+
 #help code {
     background-color: var(--code-background-color);
     color: var(--code-color);
-    padding: 2px;
-    margin-right: 5px;
+    padding: var(--half-padding);
+    margin-right: var(--half-spacing);
     white-space: pre;
+    user-select: all;
 }
 
+
 #help code i {
-    color: var(--text2-color);
-    opacity: .7;
+    opacity: .85;
+    font-style: inherit;
 }
 
 #help h4:not(:first-of-type){
-    margin-top: 1.5em;
+    margin-top: 1.3em;
 }
 #help p,
 #help li {
-    margin: .5em 0;
-    margin-bottom: 8px;
+    margin: var(--half-spacing) 0;
+    margin-bottom: var(--spacing);
 }
 
 

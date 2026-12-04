@@ -49,14 +49,17 @@
 
                 <ul>
                     <?php foreach($page->errors() as $error) : ?>
-                        <li><?= $error ?></li>
+                        <li>
+                            <i class="fa fa-bug"></i>
+                            <?= $error ?>
+                        </li>
                     <?php endforeach ?>
                 </ul>
             </details>
 
 
             <details id="internal-links" <?= $workspace->collapsemenu() ? '' : 'open' ?>>
-                <summary>internal links (<?= count($page->linkto()) ?>)</summary>
+                <summary>Internal links (<?= count($page->linkto()) ?>)</summary>
 
                 <table>
                     <tbody>
@@ -83,7 +86,7 @@
             </details>
 
             <details id="external-links" <?= $workspace->collapsemenu() ? '' : 'open' ?>>
-                <summary>external links (<?= count($page->externallinks()) ?>)</summary>
+                <summary>External links (<?= count($page->externallinks()) ?>)</summary>
 
                 <ul class="externallinks">
                     <?php foreach ($page->externallinks() as $url => $status) : ?>
