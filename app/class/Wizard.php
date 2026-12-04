@@ -85,6 +85,15 @@ class Wizard
             $usermanager = new Modeluser();
             $usermanager->add($user);
             $msgs[] = 'user created';
+
+            // create default personal bookmark
+            try {
+                $bookmarkmanager = new Modelbookmark();
+                $bookmarkmanager->addauthorbookmark($user);
+            } catch (RuntimeException $e) {
+                // don't stop in case of error, just log it
+                Logger::error('install wizard: create personal auhtor bookmark: %s', $e->getMessage());
+            }
         }
 
         // after admin creation success: store config to prevent the wizard to appear
