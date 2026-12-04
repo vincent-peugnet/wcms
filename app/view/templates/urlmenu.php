@@ -30,6 +30,10 @@
             <summary>Edit</summary>
             <div class="dropdown-content">
                 <form action="<?= $this->url('urledit') ?>" method="post" id="urledit">
+                    <input type="hidden" name="filters[page]"     value="<?= $page ?>">
+                    <input type="hidden" name="filters[response]" value="<?= $response ?>">
+                    <input type="hidden" name="filters[sortby]"   value="<?= $sortby ?>">
+                    <input type="hidden" name="filters[order]"    value="<?= $order ?>" >
                     <div class="dropdown-section">
                         <h3>Checking</h3>
                         <i>Re-check selected URLs</i>

@@ -52,7 +52,7 @@ class Controllerurl extends Controller
 
         if (empty($ids)) {
             $this->sendflashmessage('no selected URL', self::FLASH_WARNING);
-            $this->routedirect('url');
+            $this->routedirect('url', [], $_POST['filters']);
         }
 
         switch ($_POST['action']) {
@@ -67,7 +67,7 @@ class Controllerurl extends Controller
             default:
                 throw new LogicException('unused urledit POST action value');
         }
-        $this->routedirect('url');
+        $this->routedirect('url', [], $_POST['filters']);
     }
 
     /**

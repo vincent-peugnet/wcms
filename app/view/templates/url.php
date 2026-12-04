@@ -7,7 +7,7 @@ $this->layout('layout_back', ['title' => 'URL management', 'stylesheets' => [$cs
 
 <?php $this->insert('backtopbar', ['user' => $user, 'tab' => 'url', 'pagelist' => $pagelist]) ?>
 
-<?php $this->insert('urlmenu', ['user' => $user]); ?>
+<?php $this->insert('urlmenu', ['user' => $user, 'order' => $order, 'sortby' => $sortby, 'response' => $response, 'page' => $page]); ?>
 
 <main class="url">
 
