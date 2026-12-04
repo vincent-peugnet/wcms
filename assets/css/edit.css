@@ -229,47 +229,6 @@ textarea#editcontent {
     background-color: var(--outline-background-color);
     color: var(--outline-color);
 }
-
-/* --------------------------------------------------------- right bar comments */
-
-.comment {
-    margin: var(--spacing);
-    margin-bottom: var(--double-spacing);
-    font-size: var(--size-small);
-}
-
-.comment .id {
-    float: right;
-    padding: var(--double-padding);
-}
-
-.comment .id:before {
-    content: "#";
-}
-
-.comment .message {
-    background: var(--primary-background-color);
-    padding: var(--double-padding);
-    margin: var(--half-spacing) 0;
-    border-radius: var(--radius);
-    white-space: break-spaces;
-    user-select: text;
-}
-
-.comment .date {
-    font-size: var(--size-small);
-    text-align: right;
-    float: right;
-}
-
-.moderation, .comment .date, .comment .id {
-    opacity: 0.5;
-}
-  
-.comment:hover .moderation, .comment:hover .date, .comment:hover .id {
-    opacity: 1;
-}
-  
   
 /* --------------------------------------------------------- help */
 
