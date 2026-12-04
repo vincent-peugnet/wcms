@@ -415,13 +415,20 @@ use Wcms\Config;
                                     </td>
                                 <?php endif ?>
                                 <?php if ($columns['externallinks']) : ?>
-                                    <td class="externallinks" title="<?= $item->externallinkstitle() ?>">
-                                        <?= $item->externallinks('sort') ?>
-                                        <?php if (Config::urlchecker() && !empty($deadlinks = $item->deadlinkcount())) : ?>
-                                            <span class="deadlinkcount"><?= $deadlinks ?></span>
-                                        <?php endif ?>
-                                        <?php if (Config::urlchecker() && !empty($uncheckedlinkcount = $item->uncheckedlinkcount())) : ?>
-                                            <span class="uncheckedlinkcount"><?= $uncheckedlinkcount ?></span>
+                                    <td class="externallinks">
+                                        <span title="<?= $item->externallinkstitle() ?>">
+                                            <?= $item->externallinks('sort') ?>
+                                            <?php if (Config::urlchecker() && !empty($deadlinks = $item->deadlinkcount())) : ?>
+                                                <span class="deadlinkcount"><?= $deadlinks ?></span>
+                                            <?php endif ?>
+                                            <?php if (Config::urlchecker() && !empty($uncheckedlinkcount = $item->uncheckedlinkcount())) : ?>
+                                                <span class="uncheckedlinkcount"><?= $uncheckedlinkcount ?></span>
+                                            <?php endif ?>
+                                        </span>
+                                        <?php if (Config::urlchecker() && !empty($item->externallinks('sort'))) : ?>
+                                            <a class="button" href="<?= $this->url('url', [], '?page=' . $item->id() ) ?>">
+                                                <i class="fa fa-link"></i>
+                                            </a>
                                         <?php endif ?>
                                     </td>
                                 <?php endif ?>
