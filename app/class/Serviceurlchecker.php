@@ -401,7 +401,9 @@ class Serviceurlchecker
         foreach ($this->urls as $url) {
             $pages = $pages + $url->pages;
         }
-        return array_keys($pages);
+        $ids = array_keys($pages);
+        sort($ids);
+        return $ids;
     }
 
     /**
