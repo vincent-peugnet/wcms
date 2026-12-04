@@ -631,10 +631,12 @@ class Modelpage extends Modeldb
         $page->setlinkto($renderengine->linkto());
         $page->setexternallinks($renderengine->urls());
         $page->setpostprocessaction($renderengine->postprocessaction());
+        $page->seterrors($renderengine->errors());
 
-        if (!empty($renderengine->errors())) {
-            Logger::warning("page '%s' render errors: %s", $page->id(), implode(', ', $renderengine->errors()));
-        }
+        // Logging render error as warnings
+        // if (!empty($renderengine->errors())) {
+        //     Logger::warning("page '%s' render errors: %s", $page->id(), implode(', ', $renderengine->errors()));
+        // }
 
         return $page;
     }

@@ -359,6 +359,12 @@ use Wcms\Config;
                                             <?php endif ?>
                                         </a>
                                     <?php endif ?>
+                                    <?php if(!empty($item->errors())) : ?>
+                                        <span class="errorcount" title="Render errors:&#013;&#013;<?= implode('&#013;', $item->errors()) ?>">
+                                            <i class="fa fa-bug"></i>
+                                            <?= count($item->errors()) ?>
+                                        </span>
+                                    <?php endif ?>
                                 </td>
                                 <td class="edit">
                                     <?php if($this->caneditpage($item)) : ?>

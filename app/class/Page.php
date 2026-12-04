@@ -63,6 +63,9 @@ abstract class Page extends Item
     protected int $commentcount = 0;
     protected ?DateTimeImmutable $datecomment = null;
 
+    /** @var string[] $errors render errors */
+    protected array $errors = [];
+
     protected int $version;
 
     public const LATITUDE_MIN = -90;
@@ -147,6 +150,7 @@ abstract class Page extends Item
         $this->setpassword('');
         $this->externallinks = [];
         $this->noindex = Config::defaultnoindex();
+        $this->errors = [];
         $this->postprocessaction = false;
     }
 
@@ -485,6 +489,14 @@ abstract class Page extends Item
     public function commentcount(): int
     {
         return $this->commentcount;
+    }
+
+    /**
+     * @return string[]
+     */
+    public function errors(): array
+    {
+        return $this->errors;
     }
 
     public function version(string $type = 'int'): int
@@ -889,6 +901,14 @@ abstract class Page extends Item
         if ($commentcount >= 0) {
             $this->commentcount = $commentcount;
         }
+    }
+
+    /**
+     * @param string[] $errors              Render errors
+     */
+    public function seterrors(array $errors): void
+    {
+        $this->errors = $errors;
     }
 
     public function setnoindex(bool $noindex): void

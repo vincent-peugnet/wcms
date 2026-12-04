@@ -44,6 +44,16 @@
                 </table>
             </details>
 
+            <details id="errors" <?= $workspace->collapsemenu() ? '' : 'open' ?>>
+                <summary>Render errors (<?= count($page->errors()) ?>)</summary>
+
+                <ul>
+                    <?php foreach($page->errors() as $error) : ?>
+                        <li><?= $error ?></li>
+                    <?php endforeach ?>
+                </ul>
+            </details>
+
 
             <details id="internal-links" <?= $workspace->collapsemenu() ? '' : 'open' ?>>
                 <summary>internal links (<?= count($page->linkto()) ?>)</summary>

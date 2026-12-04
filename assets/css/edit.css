@@ -190,6 +190,13 @@ textarea#editcontent {
   width: 43%;
 }
 
+/* --------------------------------------------------------- right bar errors */
+
+aside #errors li {
+    padding: var(--padding);
+}
+
+
 /* --------------------------------------------------------- right bar links */
 
 #rightbar table {
