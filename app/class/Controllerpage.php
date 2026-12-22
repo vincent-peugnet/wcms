@@ -494,7 +494,8 @@ class Controllerpage extends Controller
     public function confirmdelete(string $page): never
     {
         if ($this->user->isvisitor()) {
-            $this->showtemplate('forbidden', [], 403);
+            http_response_code(401);
+            exit;
         }
 
         $this->setpage($page, 'pageconfirmdelete');
@@ -624,7 +625,8 @@ class Controllerpage extends Controller
     public function update(string $page): never
     {
         if ($this->user->isvisitor()) {
-            $this->showtemplate('forbidden', [], 403);
+            http_response_code(401);
+            exit;
         }
 
         $this->setpage($page, 'pageupdate');
