@@ -403,6 +403,14 @@ class Controllerpage extends Controller
      */
     public function upload(): never
     {
+        if ($this->user->isvisitor()) {
+            http_response_code(401);
+            exit;
+        }
+        if (!$this->user->issupereditor()) {
+            $this->showtemplate('forbidden', [], 403);
+        }
+
         $page = $this->pagemanager->getfromfile();
 
         if ($page !== false) {
@@ -485,6 +493,10 @@ class Controllerpage extends Controller
      */
     public function confirmdelete(string $page): never
     {
+        if ($this->user->isvisitor()) {
+            $this->showtemplate('forbidden', [], 403);
+        }
+
         $this->setpage($page, 'pageconfirmdelete');
         if (!$this->importpage() || !$this->candelete($this->page)) {
             $this->showtemplate('forbidden', ['route' => 'pageread', 'id' => $this->page->id()], 403);
@@ -611,6 +623,10 @@ class Controllerpage extends Controller
 
     public function update(string $page): never
     {
+        if ($this->user->isvisitor()) {
+            $this->showtemplate('forbidden', [], 403);
+        }
+
         $this->setpage($page, 'pageupdate');
 
         if (!$this->importpage()) {
