@@ -208,6 +208,8 @@ class Modelpage extends Modeldb
      * Transform File to Page Oject
      *
      * @return false|Page
+     *
+     * @todo return a Page and throw an error instead of returning false
      */
     public function getfromfile()
     {

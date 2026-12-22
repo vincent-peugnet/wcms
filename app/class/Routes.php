@@ -49,7 +49,7 @@ class Routes
             ['GET', '/!flushurlcache', 'Controllerurl#flushurlcache', 'flushurlcache'],
             ['GET', '/!cleanurlcache', 'Controllerurl#cleanurlcache', 'cleanurlcache'],
             ['POST', '/multi', 'Controllerhome#multi', 'multi'],
-            ['POST', '/upload', 'Controllerpage#upload', 'pageupload'],
+            ['POST', '/upload', 'Controllerhome#upload', 'pageupload'],
             ['POST', '/!co', 'Controllerconnect#log', 'log'],
             ['GET', '/!co', 'Controllerconnect#connect', 'connect'],
             ['POST', '/!search', 'Controllerhome#search', 'search'],

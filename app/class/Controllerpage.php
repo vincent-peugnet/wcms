@@ -398,58 +398,6 @@ class Controllerpage extends Controller
         exit;
     }
 
-    /**
-     * Import page and save it into the database
-     */
-    public function upload(): never
-    {
-        if ($this->user->isvisitor()) {
-            http_response_code(401);
-            exit;
-        }
-        if (!$this->user->issupereditor()) {
-            $this->showtemplate('forbidden', [], 403);
-        }
-
-        $page = $this->pagemanager->getfromfile();
-
-        if ($page !== false) {
-            if (!empty($_POST['id'])) {
-                $page->setid(Model::idclean($_POST['id']));
-            }
-
-            if ($_POST['datecreation']) {
-                $page->setdatecreation($this->now);
-            }
-
-            if ($_POST['author']) {
-                $page->setauthors([$this->user->id()]);
-            }
-
-            $page->setdaterender($page->datecreation('date'));
-
-            if ($_POST['erase'] || !$this->pagemanager->exist($page)) {
-                try {
-                    $this->pagemanager->add($page);
-                    $this->sendflashmessage('Page successfully uploaded', self::FLASH_SUCCESS);
-                } catch (RuntimeException $e) {
-                    $this->sendflashmessage($e->getMessage(), self::FLASH_ERROR);
-                    Logger::errorex($e);
-                }
-            } else {
-                $this->sendflashmessage(
-                    'Page ID already exist, check remplace if you want to erase it',
-                    self::FLASH_WARNING
-                );
-            }
-        } else {
-            $msg = 'Error while importing page from File';
-            Logger::error($msg);
-            $this->sendflashmessage($msg, self::FLASH_ERROR);
-        }
-        $this->routedirect('home');
-    }
-
     public function logout(string $page): never
     {
         if (!$this->user->isvisitor()) {
