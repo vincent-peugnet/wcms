@@ -240,41 +240,42 @@ class Controllerhome extends Controller
             $this->showtemplate('forbidden', [], 403);
         }
 
-        $page = $this->pagemanager->getfromfile();
+        try {
+            $page = $this->pagemanager->getfromfile();
+        } catch (RuntimeException $e) {
+            Logger::error('page upload: %s', $e->getMessage());
+            $this->sendflashmessage('upload failed: ' . $e->getMessage(), self::FLASH_ERROR);
+            $this->routedirect('home');
+        }
 
-        if ($page !== false) {
-            if (!empty($_POST['id'])) {
-                $page->setid(Model::idclean($_POST['id']));
-            }
+        if (!empty($_POST['id'])) {
+            $page->setid(Model::idclean($_POST['id']));
+        }
 
-            if ($_POST['datecreation']) {
-                $page->setdatecreation($this->now);
-            }
+        if ($_POST['datecreation']) {
+            $page->setdatecreation($this->now);
+        }
 
-            if ($_POST['author']) {
-                $page->setauthors([$this->user->id()]);
-            }
+        if ($_POST['author']) {
+            $page->setauthors([$this->user->id()]);
+        }
 
-            $page->setdaterender($page->datecreation('date'));
+        $page->setdaterender($page->datecreation('date'));
 
-            if ($_POST['erase'] || !$this->pagemanager->exist($page)) {
-                try {
-                    $this->pagemanager->add($page);
-                    $this->sendflashmessage('Page successfully uploaded', self::FLASH_SUCCESS);
-                } catch (RuntimeException $e) {
-                    $this->sendflashmessage($e->getMessage(), self::FLASH_ERROR);
-                    Logger::errorex($e);
-                }
-            } else {
-                $this->sendflashmessage(
-                    'Page ID already exist, check remplace if you want to erase it',
-                    self::FLASH_WARNING
-                );
+        if ($_POST['erase'] || !$this->pagemanager->exist($page)) {
+            try {
+                $this->pagemanager->add($page);
+                $this->sendflashmessage('Page successfully uploaded', self::FLASH_SUCCESS);
+                Logger::info("page '%s' uploaded by user '%s'", $page->id(), $this->user->id());
+            } catch (RuntimeException $e) {
+                $this->sendflashmessage($e->getMessage(), self::FLASH_ERROR);
+                Logger::error('page upload: %s', $e->getMessage());
             }
         } else {
-            $msg = 'Error while importing page from File';
-            Logger::error($msg);
-            $this->sendflashmessage($msg, self::FLASH_ERROR);
+            $this->sendflashmessage(
+                'Page ID already exist, check remplace if you want to erase it',
+                self::FLASH_WARNING
+            );
         }
         $this->routedirect('home');
     }

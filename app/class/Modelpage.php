@@ -7,6 +7,7 @@ use JamesMoss\Flywheel\Document;
 use DateTimeImmutable;
 use DateTimeInterface;
 use DomainException;
+use Exception;
 use InvalidArgumentException;
 use RangeException;
 use RuntimeException;
@@ -207,33 +208,29 @@ class Modelpage extends Modeldb
     /**
      * Transform File to Page Oject
      *
-     * @return false|Page
+     * @return Page
      *
-     * @todo return a Page and throw an error instead of returning false
+     * @throws RuntimeException if something failed
      */
     public function getfromfile()
     {
         if (!isset($_FILES['pagefile']) || $_FILES['pagefile']['error'] > 0) {
-            return false;
+            throw new RuntimeException('could not recieve file');
         }
 
         $ext = mb_substr(strrchr($_FILES['pagefile']['name'], '.'), 1);
         if ($ext !== 'json') {
-            return false;
+            throw new RuntimeException('extension of the file shoul be .json');
         }
 
         $json = file_get_contents($_FILES['pagefile']['tmp_name']);
-        $pagedata = json_decode($json, true);
-
-        if ($pagedata === false) {
-            return false;
-        }
-
         try {
-            return $this->parsepage($pagedata);
-        } catch (RuntimeException $e) {
-            return false;
+            $pagedata = json_decode($json, true, 5, JSON_THROW_ON_ERROR);
+        } catch (Exception $e) {
+            throw new RuntimeException('json decoding failed: ' . $e->getMessage());
         }
+
+        return $this->parsepage($pagedata);
     }
 
     /**
