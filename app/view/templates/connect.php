@@ -10,7 +10,7 @@
 
         <form action="<?= $this->url('log') ?>" method="post">
             <input type="hidden" name="route" value="<?= $route ?>">
-            <?php if(in_array($route, ['pageedit', 'pageread', 'pageadd'])) : ?>
+            <?php if(str_starts_with($route, 'page') && $pageid === null) : ?>
                 <input type="hidden" name="id" value="<?= $id ?>">
             <?php endif ?>
             <input type="text" name="user" id="loginuser" autofocus placeholder="user" required>
