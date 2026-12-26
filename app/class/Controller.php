@@ -104,6 +104,23 @@ abstract class Controller
     }
 
     /**
+     * Restrict access to connected users:
+     * If user is a visitor, send a `401` HTTP response code and exit
+     *
+     * This is quite similar to the `showconnect()` function but without asking for credentials
+     *
+     * This function should be used mostly for POST routes,
+     * where it does'nt make sense to ask for credentials
+     */
+    protected function novisitor(): void
+    {
+        if ($this->user->isvisitor()) {
+            http_response_code(401);
+            exit;
+        }
+    }
+
+    /**
      * Show `connect` template and send `401` response code.
      * This wrapper also setup the help button if necessary.
      *

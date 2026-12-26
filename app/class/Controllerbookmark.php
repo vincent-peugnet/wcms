@@ -13,6 +13,9 @@ class Controllerbookmark extends Controller
     public function __construct(AltoRouter $router)
     {
         parent::__construct($router);
+
+        $this->novisitor();
+
         $this->bookmarkmanager = new Modelbookmark();
     }
 

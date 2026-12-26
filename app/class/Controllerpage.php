@@ -84,6 +84,7 @@ class Controllerpage extends Controller
     public function render(string $page): never
     {
         $this->setpage($page, 'pageupdate');
+        $this->pageconnect('pageupdate');
 
         if ($this->importpage() && $this->user->iseditor()) {
             try {
@@ -370,6 +371,7 @@ class Controllerpage extends Controller
     public function download(string $page): never
     {
         $this->setpage($page, 'pagedownload');
+        $this->pageconnect('pagedownload');
 
         if (!$this->importpage()) {
             $this->routedirect('pageread', ['page' => $page]);
@@ -420,6 +422,8 @@ class Controllerpage extends Controller
     public function delete(string $page): never
     {
         $this->setpage($page, 'pagedelete');
+        $this->pageconnect('pagedelete');
+
         if ($this->importpage() && $this->candelete($this->page)) {
             $linksto = new Opt();
             $linksto->setlinkto($this->page->id());
@@ -441,10 +445,7 @@ class Controllerpage extends Controller
      */
     public function confirmdelete(string $page): never
     {
-        if ($this->user->isvisitor()) {
-            http_response_code(401);
-            exit;
-        }
+        $this->novisitor();
 
         $this->setpage($page, 'pageconfirmdelete');
         if (!$this->importpage() || !$this->candelete($this->page)) {
@@ -489,10 +490,7 @@ class Controllerpage extends Controller
      */
     public function postcopy(string $page): never
     {
-        if ($this->user->isvisitor()) {
-            http_response_code(401);
-            exit;
-        }
+        $this->novisitor();
 
         try {
             $this->page = $this->pagemanager->get($page);
@@ -572,10 +570,7 @@ class Controllerpage extends Controller
 
     public function update(string $page): never
     {
-        if ($this->user->isvisitor()) {
-            http_response_code(401);
-            exit;
-        }
+        $this->novisitor();
 
         $this->setpage($page, 'pageupdate');
 

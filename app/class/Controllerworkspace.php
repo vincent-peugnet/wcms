@@ -8,9 +8,7 @@ class Controllerworkspace extends Controller
 {
     public function update(): never
     {
-        if (!$this->user->isinvite()) {
-            $this->showtemplate('forbidden', [], 403);
-        }
+        $this->novisitor();
         $this->workspace->hydrate($_POST);
         $this->servicesession->setworkspace($this->workspace);
 

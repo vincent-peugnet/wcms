@@ -198,6 +198,8 @@ class Controllercomment extends Controller
 
     public function multiedit(): never
     {
+        $this->novisitor();
+
         if (!$this->user->issupereditor()) {
             $this->showtemplate('forbidden', [], 403);
         }
@@ -229,6 +231,8 @@ class Controllercomment extends Controller
 
     public function moderation(): never
     {
+        $this->novisitor();
+
         if (!$this->user->iseditor()) {
             $this->showtemplate('forbidden', [], 403);
         }

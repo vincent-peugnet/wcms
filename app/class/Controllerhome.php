@@ -176,6 +176,8 @@ class Controllerhome extends Controller
 
     public function columns(): never
     {
+        $this->novisitor();
+
         if (isset($_POST['columns']) && $this->user->iseditor()) {
             try {
                 $user = $this->usermanager->get($this->user->id());
@@ -191,6 +193,8 @@ class Controllerhome extends Controller
 
     public function colors(): never
     {
+        $this->novisitor();
+
         if ($this->user->issupereditor()) {
             try {
                 $servicetags = new Servicetags();
@@ -205,6 +209,8 @@ class Controllerhome extends Controller
 
     public function search(): never
     {
+        $this->novisitor();
+
         if (isset($_POST['id']) && !empty($_POST['id'])) {
             if (isset($_POST['action'])) {
                 switch ($_POST['action']) {
@@ -228,10 +234,8 @@ class Controllerhome extends Controller
      */
     public function upload(): never
     {
-        if ($this->user->isvisitor()) {
-            http_response_code(401);
-            exit;
-        }
+        $this->novisitor();
+
         if (!$this->user->issupereditor()) {
             $this->showtemplate('forbidden', [], 403);
         }
@@ -277,6 +281,8 @@ class Controllerhome extends Controller
 
     public function flushrendercache(): never
     {
+        $this->novisitor();
+
         if (!$this->user->issupereditor()) {
             $this->showtemplate('forbidden', [], 403);
         }
@@ -295,6 +301,8 @@ class Controllerhome extends Controller
 
     public function flushurlcache(): never
     {
+        $this->novisitor();
+
         if (!$this->user->issupereditor()) {
             $this->showtemplate('forbidden', [], 403);
         }
@@ -318,6 +326,8 @@ class Controllerhome extends Controller
      */
     public function cleanurlcache(): never
     {
+        $this->novisitor();
+
         if (!$this->user->issupereditor()) {
             $this->showtemplate('forbidden', [], 403);
         }
@@ -335,6 +345,8 @@ class Controllerhome extends Controller
 
     public function multi(): never
     {
+        $this->novisitor();
+
         if (!$this->user->issupereditor()) {
             $this->showtemplate('forbidden', [], 403);
         }
