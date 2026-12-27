@@ -168,6 +168,8 @@ abstract class Item
             return $property->format(DateTime::RFC3339);
         } elseif ($option == 'date' || $option == 'sort') {
             return $property;
+        } elseif ($option == 'stamp') {
+            return strval($property->getTimestamp());
         } elseif ($option == 'hrdi') {
             $now = new DateTimeImmutable("now");
             return hrdi($property->diff($now));
