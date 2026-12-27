@@ -262,9 +262,16 @@ class Controllerhome extends Controller
 
         $page->setdaterender($page->datecreation('date'));
 
-        if ($_POST['erase'] || !$this->pagemanager->exist($page)) {
+        $id = $page->id();
+        $exists = $id !== null && $this->pagemanager->exist($id);
+        if ($_POST['erase'] || !$exists) {
             try {
-                $this->pagemanager->add($page);
+                if ($exists && !in_array($id, Modelpage::RESERVED_IDS)) {
+                    $this->pagemanager->update($page);
+                    $this->pagemanager->removecache($id);
+                } else {
+                    $this->pagemanager->add($page);
+                }
                 $this->sendflashmessage('Page successfully uploaded', self::FLASH_SUCCESS);
                 Logger::info("page '%s' uploaded by user '%s'", $page->id(), $this->user->id());
             } catch (RuntimeException $e) {
