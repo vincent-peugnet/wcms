@@ -510,7 +510,7 @@ abstract class Servicerender
                     $head .= "<link href=\"$externalcss\" rel=\"stylesheet\" />\n";
                 }
                 $templateid = $template->id();
-                $stamp= $template->datemodif('stamp');
+                $stamp = $template->datemodif('stamp');
                 $head .= "<link href=\"$renderpath$templateid.css?d=$stamp\" rel=\"stylesheet\" />";
                 $head .= "\n";
             }
@@ -536,7 +536,7 @@ abstract class Servicerender
             $renderpath = Model::renderpath();
             foreach ($templates as $template) {
                 $templateid = $template->id();
-                $stamp= $template->datemodif('stamp');
+                $stamp = $template->datemodif('stamp');
                 $head .= "<script src=\"$renderpath$templateid.js?d=$stamp\" async></script>\n";
             }
         } catch (RuntimeException $e) {
