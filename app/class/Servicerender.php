@@ -474,7 +474,7 @@ abstract class Servicerender
         }
 
         if (file_exists(Model::GLOBAL_CSS_FILE)) {
-            $head .= "<link href=\"{$globalpath}?{$this->page->datemodif('string')}\" rel=\"stylesheet\" />\n";
+            $head .= "<link href=\"{$globalpath}\" rel=\"stylesheet\" />\n";
         }
         if (file_exists(Model::FONTS_CSS_FILE)) {
             $head .= "<link href=\"{$fontcsspath}\" rel=\"stylesheet\" />\n";
