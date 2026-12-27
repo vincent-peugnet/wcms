@@ -480,12 +480,14 @@ abstract class Servicerender
             $head .= "<link href=\"{$fontcsspath}\" rel=\"stylesheet\" />\n";
         }
 
+        $stamp = $this->page->datemodif('stamp'); // Used to invalidate old css/js
+
         $head .= $this->recursivecss($this->page);
-        $head .= "<link href=\"$renderpath$id.css\" rel=\"stylesheet\" />\n";
+        $head .= "<link href=\"$renderpath$id.css?d=$stamp\" rel=\"stylesheet\" />\n";
 
         $head .= $this->recursivejs($this->page);
         if (!empty($this->page->javascript())) {
-            $head .= "<script src=\"$renderpath$id.js\" async></script>\n";
+            $head .= "<script src=\"$renderpath$id.js?d=$stamp\" async></script>\n";
         }
         return $head;
     }
@@ -502,11 +504,14 @@ abstract class Servicerender
         try {
             $templates = $this->pagemanager->getpagecsstemplates($page);
             $templates = array_reverse($templates); // put farthest templates first
+            $renderpath = Model::renderpath();
             foreach ($templates as $template) {
                 foreach ($template->externalcss() as $externalcss) {
                     $head .= "<link href=\"$externalcss\" rel=\"stylesheet\" />\n";
                 }
-                $head .= '<link href="' . Model::renderpath() . $template->id() . '.css" rel="stylesheet" />';
+                $templateid = $template->id();
+                $stamp = $template->datemodif('stamp');
+                $head .= "<link href=\"$renderpath$templateid.css?d=$stamp\" rel=\"stylesheet\" />";
                 $head .= "\n";
             }
         } catch (RuntimeException $e) {
@@ -531,7 +536,8 @@ abstract class Servicerender
             $renderpath = Model::renderpath();
             foreach ($templates as $template) {
                 $templateid = $template->id();
-                $head .= "<script src=\"$renderpath$templateid.js\" async></script>\n";
+                $stamp = $template->datemodif('stamp');
+                $head .= "<script src=\"$renderpath$templateid.js?d=$stamp\" async></script>\n";
             }
         } catch (RuntimeException $e) {
             $this->adderror('JS template: %s', $e->getMessage());
