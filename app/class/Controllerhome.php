@@ -240,6 +240,7 @@ class Controllerhome extends Controller
             $this->showtemplate('forbidden', [], 403);
         }
 
+        // read the JSON file from POST request
         try {
             $page = $this->pagemanager->getfromfile();
         } catch (RuntimeException $e) {
@@ -262,21 +263,27 @@ class Controllerhome extends Controller
 
         $page->setdaterender($page->datecreation('date'));
 
-        if ($_POST['erase'] || !$this->pagemanager->exist($page)) {
-            try {
-                $this->pagemanager->add($page);
-                $this->sendflashmessage('Page successfully uploaded', self::FLASH_SUCCESS);
-                Logger::info("page '%s' uploaded by user '%s'", $page->id(), $this->user->id());
-            } catch (RuntimeException $e) {
-                $this->sendflashmessage($e->getMessage(), self::FLASH_ERROR);
-                Logger::error('page upload: %s', $e->getMessage());
+        // database
+        try {
+            // if erasing is enabled and page exists, delete it
+            if (boolval($_POST['erase']) && $this->pagemanager->exist($page)) {
+                try {
+                    $this->pagemanager->delete($page);
+                } catch (Filesystemexception $e) {
+                    // don't stop in case of cache deletion problem, but log a warning
+                    Logger::warning("page upload: erasing page '%s': %s", $page->id(), $e->getMessage());
+                }
             }
-        } else {
-            $this->sendflashmessage(
-                'Page ID already exist, check remplace if you want to erase it',
-                self::FLASH_WARNING
-            );
+
+            // save the page into the database
+            $this->pagemanager->add($page);
+            $this->sendflashmessage('Page successfully uploaded', self::FLASH_SUCCESS);
+            Logger::info("page '%s' uploaded by user '%s'", $page->id(), $this->user->id());
+        } catch (RuntimeException $e) {
+            $this->sendflashmessage('Upload failed: ' . $e->getMessage(), self::FLASH_ERROR);
+            Logger::error('page upload: %s', $e->getMessage());
         }
+
         $this->routedirect('home');
     }
 
