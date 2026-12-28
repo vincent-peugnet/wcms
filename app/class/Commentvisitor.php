@@ -41,6 +41,13 @@ class Commentvisitor extends Comment
             if (!$urlHighlight->isUrl($this->website)) {
                 return false;
             }
+            $scheme = [];
+            if (
+                preg_match('/^([a-z][a-z0-9+.\-]*):(?!\d)/i', $this->website, $scheme) === 1
+                && !in_array(strtolower($scheme[1]), ['http', 'https'], true)
+            ) {
+                return false;
+            }
         }
         if (mb_strlen($this->website) > self::MAX_WEBSITE_LENGTH) {
             return false;
